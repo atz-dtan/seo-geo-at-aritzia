@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise SEO Cross-Functional Matrix | Spider Web Visualization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        mono: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+        /* Crisp line rendering for vector precision */
+        svg {
+            shape-rendering: geometricPrecision;
+            text-rendering: optimizeLegibility;
+        }
+        .web-line {
+            transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+        }
+        .node-circle {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.2s ease, stroke 0.2s ease;
+            transform-origin: center;
+        }
+        .node-group:hover .node-circle {
+            transform: scale(1.35);
+        }
+        .silk-thread {
+            stroke-dasharray: 4 4;
+            animation: dash 35s linear infinite;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+        /* Custom scrollbar for dark/light executive panels */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #525252;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="h-full bg-mono-950 text-mono-100 transition-colors duration-300 dark:bg-mono-950 dark:text-mono-100 light:bg-mono-50 light:text-mono-900 overflow-hidden flex flex-col" id="app-body">
+
+    <!-- Top Executive Header -->
+    <header class="border-b border-mono-800 dark:border-mono-800 light:border-mono-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4 bg-mono-900/60 dark:bg-mono-900/60 light:bg-mono-100/80 backdrop-blur z-20">
+        <div class="flex items-center gap-4">
+            <div class="w-9 h-9 border-2 border-mono-100 dark:border-mono-100 light:border-mono-900 rounded-lg flex items-center justify-center font-mono font-bold text-lg tracking-tighter">
+                SEO
+            </div>
+            <div>
+                <h1 class="text-base font-semibold tracking-tight uppercase text-mono-100 dark:text-mono-100 light:text-mono-900 flex items-center gap-2">
+                    Enterprise SEO Collaboration Topology
+                    <span class="text-xs px-2 py-0.5 rounded border border-mono-700 text-mono-400 font-mono lowercase">spider-web framework</span>
+                </h1>
+                <p class="text-xs text-mono-400 dark:text-mono-400 light:text-mono-600">Cross-Functional Ecosystem Mapping for In-House SEO Scale</p>
+            </div>
+        </div>
+
+        <!-- Executive Controls & View Switcher -->
+        <div class="flex items-center gap-3">
+            <div class="flex bg-mono-800 dark:bg-mono-800 light:bg-mono-200 p-1 rounded-lg border border-mono-700 dark:border-mono-700 light:border-mono-300">
+                <button id="view-web-btn" onclick="switchView('web')" class="px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-mono-100 text-mono-950 dark:bg-mono-100 dark:text-mono-950 light:bg-mono-900 light:text-mono-50 shadow-sm">
+                    Spider Web Topology
+                </button>
+                <button id="view-matrix-btn" onclick="switchView('matrix')" class="px-3 py-1.5 rounded-md text-xs font-medium text-mono-400 dark:text-mono-400 light:text-mono-600 hover:text-mono-100 transition-all">
+                    Executive Synergy Matrix
+                </button>
+            </div>
+
+            <div class="h-6 w-px bg-mono-800 dark:bg-mono-800 light:bg-mono-300"></div>
+
+            <!-- Dark / Light Theme Toggle -->
+            <button onclick="toggleTheme()" class="p-2 border border-mono-700 dark:border-mono-700 light:border-mono-300 rounded-lg text-xs hover:bg-mono-800 dark:hover:bg-mono-800 light:hover:bg-mono-200 transition-all" title="Toggle Light/Dark Theme">
+                <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+
+            <!-- Export / Reset Button -->
+            <button onclick="resetFilters()" class="p-2 border border-mono-700 dark:border-mono-700 light:border-mono-300 rounded-lg text-xs hover:bg-mono-800 dark:hover:bg-mono-800 light:hover:bg-mono-200 transition-all text-mono-300 dark:text-mono-300 light:text-mono-700" title="Reset Filters & Highlights">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sub-bar Filter Bar -->
+    <nav class="border-b border-mono-800/80 dark:border-mono-800/80 light:border-mono-200 px-6 py-2.5 flex flex-wrap items-center justify-between text-xs bg-mono-900/40 dark:bg-mono-900/40 light:bg-mono-100 z-10">
+        <div class="flex items-center gap-2 overflow-x-auto py-1 max-w-full">
+            <span class="text-mono-400 font-mono uppercase text-[10px] tracking-wider mr-1">Filter Pillar:</span>
+            <button onclick="filterPillar('ALL')" id="filter-btn-ALL" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-100 bg-mono-100 text-mono-950 font-medium transition-all">All Pillars</button>
+            <button onclick="filterPillar('TECH')" id="filter-btn-TECH" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Product & Tech</button>
+            <button onclick="filterPillar('CONTENT')" id="filter-btn-CONTENT" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Content & Brand</button>
+            <button onclick="filterPillar('DATA')" id="filter-btn-DATA" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Data & Analytics</button>
+            <button onclick="filterPillar('MARKETING')" id="filter-btn-MARKETING" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Paid & Integrated Ops</button>
+            <button onclick="filterPillar('LEGAL')" id="filter-btn-LEGAL" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Legal & Security</button>
+            <button onclick="filterPillar('EXEC')" id="filter-btn-EXEC" class="pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all">Executive Leadership</button>
+        </div>
+
+        <div class="flex items-center gap-6 font-mono text-[11px] text-mono-400 hidden lg:flex">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-0.5 bg-mono-100 inline-block"></span>
+                <span>Spoke (Direct Dependency)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-0.5 border-b border-dashed border-mono-400 inline-block"></span>
+                <span>Spider Silk (Cross-Synergy)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full border border-mono-100 bg-mono-950 inline-block"></span>
+                <span>Team Node</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 relative overflow-hidden flex">
+        
+        <!-- Spider Web Interactive Canvas Container -->
+        <div id="web-container" class="flex-1 relative flex items-center justify-center p-4">
+            <svg id="spider-web-svg" class="w-full h-full max-w-[1200px] max-h-[850px]" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet">
+                <!-- Dynamic SVG elements generated by JS -->
+            </svg>
+
+            <!-- Instructions Overlay badge -->
+            <div class="absolute bottom-6 left-6 pointer-events-none bg-mono-900/80 dark:bg-mono-900/80 light:bg-mono-100/90 border border-mono-800 dark:border-mono-800 light:border-mono-300 p-3 rounded-lg text-xs backdrop-blur max-w-xs shadow-lg">
+                <div class="font-medium text-mono-200 dark:text-mono-200 light:text-mono-800 mb-1 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Interactive Navigation
+                </div>
+                <p class="text-mono-400 dark:text-mono-400 light:text-mono-600 leading-relaxed">
+                    Hover over any team node to highlight its web dependencies. Click node to open the Executive Synergy Briefing.
+                </p>
+            </div>
+        </div>
+
+        <!-- Executive Matrix View Container (Hidden by default) -->
+        <div id="matrix-container" class="flex-1 overflow-auto p-8 hidden max-w-7xl mx-auto w-full">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold tracking-tight mb-1 text-mono-100 dark:text-mono-100 light:text-mono-900">Executive Cross-Functional Alignment Matrix</h2>
+                <p class="text-sm text-mono-400 dark:text-mono-400 light:text-mono-600">Structured overview of in-house SEO operational touchpoints and organizational ROI drivers.</p>
+            </div>
+
+            <div class="border border-mono-800 dark:border-mono-800 light:border-mono-200 rounded-xl overflow-hidden shadow-2xl bg-mono-900/30 dark:bg-mono-900/30 light:bg-white">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-mono-900 dark:bg-mono-900 light:bg-mono-100 uppercase font-mono text-mono-400 border-b border-mono-800 dark:border-mono-800 light:border-mono-200">
+                        <tr>
+                            <th class="p-4 font-semibold">Pillar / Functional Team</th>
+                            <th class="p-4 font-semibold">Primary SEO Collaboration Objective</th>
+                            <th class="p-4 font-semibold">SEO Input Provided</th>
+                            <th class="p-4 font-semibold">Team Output / Deliverable</th>
+                            <th class="p-4 font-semibold">Cadence</th>
+                            <th class="p-4 font-semibold">Executive Impact (KPI)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-table-body" class="divide-y divide-mono-800/60 dark:divide-mono-800/60 light:divide-mono-200">
+                        <!-- JS populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Executive Slide-Over Brief Panel -->
+        <aside id="executive-drawer" class="w-full sm:w-[450px] bg-mono-900 dark:bg-mono-900 light:bg-mono-50 border-l border-mono-800 dark:border-mono-800 light:border-mono-200 h-full overflow-y-auto translate-x-full transition-transform duration-300 ease-in-out absolute right-0 top-0 z-30 shadow-2xl flex flex-col">
+            
+            <!-- Drawer Header -->
+            <div class="p-6 border-b border-mono-800 dark:border-mono-800 light:border-mono-200 flex items-start justify-between bg-mono-950/50 dark:bg-mono-950/50 light:bg-mono-100">
+                <div>
+                    <span id="drawer-pillar-tag" class="font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 border border-mono-700 text-mono-300 rounded">
+                        PILLAR
+                    </span>
+                    <h2 id="drawer-title" class="text-xl font-bold tracking-tight text-mono-100 dark:text-mono-100 light:text-mono-900 mt-2">
+                        Team Name
+                    </h2>
+                    <p id="drawer-subtitle" class="text-xs text-mono-400 dark:text-mono-400 light:text-mono-600 mt-0.5">
+                        Team role description
+                    </p>
+                </div>
+                <button onclick="closeDrawer()" class="p-1.5 rounded-lg border border-mono-800 hover:bg-mono-800 text-mono-400 hover:text-mono-100 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Drawer Content Body -->
+            <div class="p-6 space-y-6 flex-1 text-xs">
+                
+                <!-- Executive Pitch / ROI Impact -->
+                <div class="p-4 border border-mono-800 dark:border-mono-800 light:border-mono-300 rounded-lg bg-mono-950/40 dark:bg-mono-950/40 light:bg-mono-100">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-mono-400 mb-1 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 bg-mono-100 rounded-full inline-block"></span>
+                        Executive Business Impact & ROI
+                    </div>
+                    <p id="drawer-roi" class="text-mono-200 dark:text-mono-200 light:text-mono-800 leading-relaxed font-medium">
+                        ROI details...
+                    </p>
+                </div>
+
+                <!-- Strategic Alignment Objective -->
+                <div>
+                    <h3 class="font-mono text-[11px] uppercase tracking-wider text-mono-400 border-b border-mono-800 pb-1 mb-2">
+                        Core Strategic Objective
+                    </h3>
+                    <p id="drawer-objective" class="text-mono-300 dark:text-mono-300 light:text-mono-700 leading-relaxed">
+                        Objective details...
+                    </p>
+                </div>
+
+                <!-- Grid of Inputs & Deliverables -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="p-3 border border-mono-800/80 rounded bg-mono-900/50">
+                        <span class="font-mono text-[10px] uppercase text-mono-400 block mb-1">SEO Team Supply (Inputs)</span>
+                        <p id="drawer-inputs" class="text-mono-300 dark:text-mono-300 light:text-mono-700 leading-normal">Inputs...</p>
+                    </div>
+                    <div class="p-3 border border-mono-800/80 rounded bg-mono-900/50">
+                        <span class="font-mono text-[10px] uppercase text-mono-400 block mb-1">Partner Team Return (Deliverables)</span>
+                        <p id="drawer-outputs" class="text-mono-300 dark:text-mono-300 light:text-mono-700 leading-normal">Outputs...</p>
+                    </div>
+                </div>
+
+                <!-- Operational Dynamics (Cadence & Risk) -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="p-3 border border-mono-800 rounded">
+                        <span class="font-mono text-[10px] text-mono-400 uppercase block mb-0.5">Interaction Cadence</span>
+                        <span id="drawer-cadence" class="font-semibold text-mono-100 dark:text-mono-100 light:text-mono-900">Sprint / Weekly</span>
+                    </div>
+                    <div class="p-3 border border-mono-800 rounded">
+                        <span class="font-mono text-[10px] text-mono-400 uppercase block mb-0.5">Friction / Risk Level</span>
+                        <span id="drawer-friction" class="font-semibold text-mono-100 dark:text-mono-100 light:text-mono-900">Medium</span>
+                    </div>
+                </div>
+
+                <!-- Cross-Functional Synergy Web Links -->
+                <div>
+                    <h3 class="font-mono text-[11px] uppercase tracking-wider text-mono-400 border-b border-mono-800 pb-1 mb-2">
+                        Interconnected Web Synergies
+                    </h3>
+                    <div id="drawer-synergies" class="space-y-2">
+                        <!-- Dynamic pill links -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Drawer Footer Action -->
+            <div class="p-4 border-t border-mono-800 bg-mono-950/60 flex items-center justify-between">
+                <span class="text-[10px] font-mono text-mono-500">Enterprise SEO Operating Framework</span>
+                <button onclick="highlightConnectedNodesFromDrawer()" class="px-3 py-1.5 border border-mono-600 rounded text-xs hover:bg-mono-100 hover:text-mono-950 transition-all font-mono">
+                    Focus Web Silk
+                </button>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- JavaScript Data Architecture & Interactive Spider Web Engine -->
+    <script>
+
+        // 1. Dataset representing the Enterprise SEO Hub and 18 Cross-Functional Teams across 6 Pillars
+        const SEO_DATA = {
+            hub: {
+                id: 'SEO_CORE',
+                name: 'Enterprise SEO Hub',
+                title: 'Center of Organic Excellence',
+                pillar: 'CORE',
+                description: 'Central strategy, technical governance, performance attribution, and enterprise search enablement.'
+            },
+            pillars: [
+                { id: 'TECH', name: 'Product & Tech Engineering', angle: 270 }, // 12 o'clock
+                { id: 'CONTENT', name: 'Content & Brand Experience', angle: 330 }, // 2 o'clock
+                { id: 'DATA', name: 'Data, Analytics & CRO', angle: 30 }, // 4 o'clock
+                { id: 'MARKETING', name: 'Paid Media & Integrated Ops', angle: 90 }, // 6 o'clock
+                { id: 'LEGAL', name: 'Legal, Security & Compliance', angle: 150 }, // 8 o'clock
+                { id: 'EXEC', name: 'Executive & Regional Business', angle: 210 }  // 10 o'clock
+            ],
+            nodes: [
+                // Pillar: Product & Tech Engineering
+                {
+                    id: 'WEB_DEV',
+                    pillar: 'TECH',
+                    ring: 1, // 1: Inner ring (tactical/dev), 2: Mid ring, 3: Outer ring
+                    name: 'Front-End Web Devs',
+                    subtitle: 'UI Rendering & Core Web Vitals',
+                    objective: 'Ensure ultra-fast page load times, clean DOM structure, and search-engine-friendly JS rendering (SSR/Hydration).',
+                    inputs: 'Technical SEO specs, structured data schemas, Core Web Vitals audit reports, DOM optimization guidelines.',
+                    outputs: 'Performant web pages, clean HTML semantics, fast LCP/INP metrics, valid schema code.',
+                    roi: 'Directly impacts Google ranking algorithms and reduces site bounce rates, driving higher conversion rates.',
+                    cadence: 'Bi-Weekly Sprints',
+                    friction: 'High (Engineering bandwidth compete)',
+                    synergies: ['UX_DESIGN', 'DEVOPS', 'ANALYTICS']
+                },
+                {
+                    id: 'PRODUCT_MGR',
+                    pillar: 'TECH',
+                    ring: 2,
+                    name: 'Product Managers',
+                    subtitle: 'Roadmap & Feature Deployment',
+                    objective: 'Integrate SEO requirements as core user stories in quarterly product roadmaps and platform releases.',
+                    inputs: 'SEO business cases, estimated organic traffic opportunity ($ impact), user search intent features.',
+                    outputs: 'Prioritised SEO engineering tickets, platform migration support, dedicated SEO sprint velocity.',
+                    roi: 'Prevents costly post-launch site redesigns and protects organic revenue during architectural changes.',
+                    cadence: 'Weekly Planning / Quarterly OKRs',
+                    friction: 'Medium (Resource prioritization)',
+                    synergies: ['WEB_DEV', 'CRO', 'C_SUITE']
+                },
+                {
+                    id: 'DEVOPS',
+                    pillar: 'TECH',
+                    ring: 3,
+                    name: 'DevOps & Infrastructure',
+                    subtitle: 'Server Edge, CDN & Crawl Budget',
+                    objective: 'Optimize server response times (TTFB), crawl efficiency, edge redirects, and HTTP header configurations.',
+                    inputs: 'Bot log file analysis, XML sitemap locations, edge worker redirect rules, server status error trends.',
+                    outputs: 'Edge-based SEO deployments (Cloudflare/Akamai), efficient Googlebot crawling, robust SSL/HTTP headers.',
+                    roi: 'Ensures 100% indexation efficiency for millions of enterprise URLs without overloading origin servers.',
+                    cadence: 'Monthly / On-Demand Releases',
+                    friction: 'Low (Once framework established)',
+                    synergies: ['WEB_DEV', 'SECURITY']
+                },
+
+                // Pillar: Content & Brand Experience
+                {
+                    id: 'CONTENT_TEAM',
+                    pillar: 'CONTENT',
+                    ring: 1,
+                    name: 'Content & Editorial',
+                    subtitle: 'Copywriting & Topical Authority',
+                    objective: 'Create intent-driven, comprehensive content that solves user queries and builds category topical dominance.',
+                    inputs: 'Keyword intent briefs, content gap analysis, internal linking guidelines, E-E-A-T optimization rules.',
+                    outputs: 'High-quality articles, optimized landing pages, naturally placed keywords, updated evergreen hubs.',
+                    roi: 'Expands non-brand organic search visibility and feeds the marketing funnel with targeted organic traffic.',
+                    cadence: 'Daily / Content Calendar',
+                    friction: 'Low (Natural alignment)',
+                    synergies: ['PR_COMMS', 'UX_DESIGN', 'PPC']
+                },
+                {
+                    id: 'PR_COMMS',
+                    pillar: 'CONTENT',
+                    ring: 2,
+                    name: 'Digital PR & Comms',
+                    subtitle: 'Brand Mentions & Backlink Authority',
+                    objective: 'Convert media coverage and brand mentions into high-authority editorial backlinks.',
+                    inputs: 'Target domain authority lists, unlinked brand mention alerts, SEO data-backed research stories for press.',
+                    outputs: 'High-tier media backlinks, authoritative referral traffic, enhanced domain authority.',
+                    roi: 'Directly moves the needle on competitive top-tier search rankings through authoritative backlink acquisition.',
+                    cadence: 'Monthly Campaigns',
+                    friction: 'Medium (PR focus vs link intent)',
+                    synergies: ['CONTENT_TEAM', 'SOCIAL_MEDIA', 'LEGAL_TEAM']
+                },
+                {
+                    id: 'SOCIAL_MEDIA',
+                    pillar: 'CONTENT',
+                    ring: 3,
+                    name: 'Social Media & Influencers',
+                    subtitle: 'Content Distribution & Signals',
+                    objective: 'Amplify SEO-driven assets across social networks to drive initial engagement and indexation discovery.',
+                    inputs: 'Top-performing organic content pieces, trending search topics, keyword hashtag insights.',
+                    outputs: 'Social shares, rapid content indexation discovery, co-marketed influencer backlinks.',
+                    roi: 'Accelerates content discovery and secondary citation, elevating brand queries on Google.',
+                    cadence: 'Weekly',
+                    friction: 'Low',
+                    synergies: ['CONTENT_TEAM', 'PR_COMMS']
+                },
+
+                // Pillar: Data, Analytics & CRO
+                {
+                    id: 'ANALYTICS',
+                    pillar: 'DATA',
+                    ring: 1,
+                    name: 'Data Engineering & BI',
+                    subtitle: 'Pipeline & Attribution Analytics',
+                    objective: 'Build unified search analytics data warehouses combining Search Console, GA4, and server logs.',
+                    inputs: 'SEO API requirements, custom dimension tracking requests, search revenue attribution models.',
+                    outputs: 'Automated executive dashboards, search revenue pipelines, organic lifetime value (LTV) models.',
+                    roi: 'Provides C-suite visibility into true multi-touch organic revenue contribution and ROI.',
+                    cadence: 'Bi-Weekly',
+                    friction: 'Low',
+                    synergies: ['WEB_DEV', 'CRO', 'C_SUITE']
+                },
+                {
+                    id: 'CRO',
+                    pillar: 'DATA',
+                    ring: 2,
+                    name: 'Conversion Optimization (CRO)',
+                    subtitle: 'A/B Testing & User Velocity',
+                    objective: 'Improve organic landing page conversion rates without damaging indexed content or triggering cloaking.',
+                    inputs: 'High-organic-traffic landing pages list, SEO-safe A/B testing protocols, search user intent profiles.',
+                    outputs: 'High-converting organic templates, UX micro-copy improvements, increased organic lead velocity.',
+                    roi: 'Maximizes the dollar revenue generated per organic visitor without increasing acquisition cost.',
+                    cadence: 'Weekly Experiment Cycles',
+                    friction: 'Medium (A/B test script impact)',
+                    synergies: ['PRODUCT_MGR', 'ANALYTICS', 'UX_DESIGN']
+                },
+                {
+                    id: 'MARKET_RESEARCH',
+                    pillar: 'DATA',
+                    ring: 3,
+                    name: 'Consumer Research & Insights',
+                    subtitle: 'Demand & Intent Mapping',
+                    objective: 'Translate aggregate search queries into macro consumer demand trends and product shift signals.',
+                    inputs: 'Category search volume growth data, competitive market share trends, search intent sentiment.',
+                    outputs: 'Consumer demand forecasts, new product feature ideas, seasonal messaging guidelines.',
+                    roi: 'Informs broader corporate product strategy using real-time search engine demand data.',
+                    cadence: 'Quarterly',
+                    friction: 'Low',
+                    synergies: ['ANALYTICS', 'MERCHANDISING']
+                },
+
+                // Pillar: Paid Media & Integrated Marketing
+                {
+                    id: 'PPC',
+                    pillar: 'MARKETING',
+                    ring: 1,
+                    name: 'Paid Search (PPC / SEM)',
+                    subtitle: 'Total SERP Dominance & Synergies',
+                    objective: 'Coordinate paid and organic search bidding to minimize paid cannibalization and maximize total SERP space.',
+                    inputs: 'Organic ranking reports, expensive paid terms for organic targeting, shared query converter lists.',
+                    outputs: 'Coordinated SERP strategy, bidding reduction on #1 organic terms, shared ad copy test data.',
+                    roi: 'Saves millions in SEM ad spend by strategically passing rank-1 query coverage to organic.',
+                    cadence: 'Weekly Synergy Sync',
+                    friction: 'Medium (Shared budget targets)',
+                    synergies: ['CONTENT_TEAM', 'ANALYTICS', 'MERCHANDISING']
+                },
+                {
+                    id: 'EMAIL_LIFECYCLE',
+                    pillar: 'MARKETING',
+                    ring: 2,
+                    name: 'Email & Lifecycle Marketing',
+                    subtitle: 'Traffic Re-engagement Hubs',
+                    objective: 'Distribute SEO evergreen content hubs through email newsletters to build steady return traffic.',
+                    inputs: 'Top organic evergreen resource hubs, targeted search buyer guides.',
+                    outputs: 'Direct engagement signals, email newsletter links, audience retargeting pools.',
+                    roi: 'Extends content lifecycle and turns top-of-funnel search readers into subscribed customers.',
+                    cadence: 'Bi-Weekly',
+                    friction: 'Low',
+                    synergies: ['CONTENT_TEAM', 'PPC']
+                },
+                {
+                    id: 'MERCHANDISING',
+                    pillar: 'MARKETING',
+                    ring: 3,
+                    name: 'E-Commerce & Merchandising',
+                    subtitle: 'Category Taxonomy & Catalog SEO',
+                    objective: 'Align e-commerce product categories and out-of-stock handling with organic search demand.',
+                    inputs: 'Faceted navigation indexing rules, seasonal search demand calendars, schema markup rules.',
+                    outputs: 'SEO-optimized category trees, smart automated product redirect rules for sold-out inventory.',
+                    roi: 'Prevents millions in lost revenue from broken indexation of expired product pages.',
+                    cadence: 'Weekly / Seasonal Releases',
+                    friction: 'Medium (Commercial vs SEO structure)',
+                    synergies: ['PRODUCT_MGR', 'PPC', 'MARKET_RESEARCH']
+                },
+
+                // Pillar: Legal, Security & Compliance
+                {
+                    id: 'LEGAL_TEAM',
+                    pillar: 'LEGAL',
+                    ring: 1,
+                    name: 'Legal & Privacy Counsel',
+                    subtitle: 'GDPR, Terms & Copyright Risk',
+                    objective: 'Ensure web pages and tracking consent banners remain crawlable by Googlebot while fully GDPR compliant.',
+                    inputs: 'Crawler behavior guidelines, cookie banner impact analysis on Googlebot indexation.',
+                    outputs: 'Compliant yet SEO-friendly user consent frameworks, approved disclaimer copy.',
+                    roi: 'Protects the enterprise from multi-million dollar privacy fines while maintaining indexation.',
+                    cadence: 'Monthly / On-Demand',
+                    friction: 'High (Risk aversion vs indexing)',
+                    synergies: ['PR_COMMS', 'ACCESSIBILITY']
+                },
+                {
+                    id: 'ACCESSIBILITY',
+                    pillar: 'LEGAL',
+                    ring: 2,
+                    name: 'Accessibility (a11y) & QA',
+                    subtitle: 'WCAG 2.1 & Pre-Release Auditing',
+                    objective: 'Pair accessibility compliance (ALT text, screen readers) with technical SEO DOM requirements.',
+                    inputs: 'Image alt-tag guidelines, ARIA label specs, automated pre-release SEO testing suites.',
+                    outputs: 'WCAG 2.1 AAA compliant code, zero SEO regression bugs in production deploys.',
+                    roi: 'Mitigates legal accessibility lawsuit risks while strengthening semantic search understanding.',
+                    cadence: 'Per Deploy Sprint',
+                    friction: 'Low (Shared technical values)',
+                    synergies: ['WEB_DEV', 'LEGAL_TEAM', 'UX_DESIGN']
+                },
+                {
+                    id: 'SECURITY',
+                    pillar: 'LEGAL',
+                    ring: 3,
+                    name: 'Cybersecurity & WAF Ops',
+                    subtitle: 'Bot Management & Scraping Shield',
+                    objective: 'Protect the origin server from bad bots and scrapers without accidentally blocking search engine crawlers.',
+                    inputs: 'Verified Googlebot/Bingbot IP ranges, reverse DNS verification rules.',
+                    outputs: 'WAF rules that permit legitimate search engines while blocking hostile scraping traffic.',
+                    roi: 'Maintains 99.99% site uptime and guarantees Googlebot search indexation continuity.',
+                    cadence: 'Continuous / Real-time',
+                    friction: 'Medium (Strict security policies)',
+                    synergies: ['DEVOPS', 'WEB_DEV']
+                },
+
+                // Pillar: Executive & Regional Business
+                {
+                    id: 'C_SUITE',
+                    pillar: 'EXEC',
+                    ring: 1,
+                    name: 'C-Suite & Executive VP',
+                    subtitle: 'Budget, Capital & Governance',
+                    objective: 'Secure multi-year enterprise SEO resource investment and establish SEO as a core growth pillar.',
+                    inputs: 'Organic revenue forecasts, competitive market share capture, SEO headcount ROI models.',
+                    outputs: 'Approved SEO headcounts, cross-departmental alignment directives, capital budget.',
+                    roi: 'Provides the organization with a defensible, low-CAC organic acquisition channel.',
+                    cadence: 'Quarterly Board Reviews',
+                    friction: 'Medium (Competing for capital)',
+                    synergies: ['PRODUCT_MGR', 'ANALYTICS', 'REGIONAL_MKT']
+                },
+
+                {
+                    id: 'REGIONAL_MKT',
+                    pillar: 'EXEC',
+                    ring: 2,
+                    name: 'International & Local Teams',
+                    subtitle: 'Hreflang & Geo-Targeting',
+                    objective: 'Scale global organic presence using precise localized content and international hreflang tags.',
+                    inputs: 'Global hreflang architecture rules, localized keyword research decks, Google Business Profile setups.',
+                    outputs: 'Accurate regional search indexation, localized store traffic, geo-targeted organic leads.',
+                    roi: 'Unlocks international organic market expansion across dozens of global sub-domains.',
+                    cadence: 'Monthly Regional Sync',
+                    friction: 'Medium (Centralized vs local priority)',
+                    synergies: ['C_SUITE', 'CONTENT_TEAM', 'WEB_DEV']
+                },
+
+                {
+                    id: 'UX_DESIGN',
+                    pillar: 'EXEC',
+                    ring: 3,
+                    name: 'UX & Product Design',
+                    subtitle: 'Information Architecture & IA',
+                    objective: 'Design intuitive site navigation and page layouts that satisfy user intent and SEO crawl depth limits.',
+                    inputs: 'Internal linking wireframe rules, click-depth requirements (<3 clicks to core pages).',
+                    outputs: 'Accessible, beautiful UI templates with optimized internal link structures.',
+                    roi: 'Increases dwell time and pages-per-session while passing page-rank authority deep into the site.',
+                    cadence: 'Sprint Planning',
+                    friction: 'Low',
+                    synergies: ['WEB_DEV', 'CONTENT_TEAM', 'CRO']
+                }
+            ]
+        };
+
+
+        // Global State Management
+        let selectedNodeId = null;
+        let currentPillarFilter = 'ALL';
+        let currentView = 'web'; // 'web' or 'matrix'
+        let currentTheme = 'dark'; // 'dark' or 'light'
+
+        // SVG Spider Web Center Coordinates and Radius Settings
+        const SVG_CX = 500;
+        const SVG_CY = 450;
+        const RING_RADII = [110, 210, 310]; // Radii for Rings 1, 2, 3
+        const SECTOR_COUNT = 6;
+
+        // Map Node ID to computed (x, y) coordinates for rendering silk threads
+        const nodeCoordsMap = new Map();
+
+        // On DOM Load initialize
+        window.onload = function() {
+            renderSpiderWeb();
+            renderMatrixTable();
+            setupEventListeners();
+        };
+
+        // Calculate (x,y) position on the spider web for any given node
+        function calculateNodePosition(pillarId, ringLevel) {
+            const pillar = SEO_DATA.pillars.find(p => p.id === pillarId);
+            const angleRad = (pillar.angle * Math.PI) / 180;
+            const radius = RING_RADII[ringLevel - 1];
+
+            // Add slight angular offset depending on ring to create a natural web mesh look
+            let angularOffset = 0;
+            if (ringLevel === 1) angularOffset = -0.06;
+            if (ringLevel === 3) angularOffset = 0.06;
+
+            const finalAngle = angleRad + angularOffset;
+            const x = SVG_CX + radius * Math.cos(finalAngle);
+            const y = SVG_CY + radius * Math.sin(finalAngle);
+
+            return { x, y, angle: finalAngle, radius };
+        }
+
+
+        function renderSpiderWeb() {
+            const svg = document.getElementById('spider-web-svg');
+            svg.innerHTML = ''; // Clear SVG canvas
+
+            // Group 1: Background Spider Web Grid (Concentric Polygons + Radial Spokes)
+            const webGridGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            webGridGroup.setAttribute("id", "web-grid");
+
+            // 1a. Draw Concentric Web Polygon Rings
+            RING_RADII.forEach((r, idx) => {
+                let polygonPoints = [];
+                // Add points for each pillar angle plus intermediate web tension points
+                for (let i = 0; i < SECTOR_COUNT; i++) {
+                    const angle = (SEO_DATA.pillars[i].angle * Math.PI) / 180;
+                    const px = SVG_CX + r * Math.cos(angle);
+                    const py = SVG_CY + r * Math.sin(angle);
+                    polygonPoints.push(`${px},${py}`);
+                }
+                const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                polygon.setAttribute("points", polygonPoints.join(" "));
+                polygon.setAttribute("fill", "none");
+                polygon.setAttribute("stroke", currentTheme === 'dark' ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.12)");
+                polygon.setAttribute("stroke-width", "1");
+                polygon.setAttribute("stroke-dasharray", idx === 2 ? "3 3" : "none");
+                webGridGroup.appendChild(polygon);
+            });
+
+            // 1b. Draw Radial Spokes radiating from SEO Hub to outer bounds
+            SEO_DATA.pillars.forEach(pillar => {
+                const angleRad = (pillar.angle * Math.PI) / 180;
+                const outerX = SVG_CX + (RING_RADII[2] + 45) * Math.cos(angleRad);
+                const outerY = SVG_CY + (RING_RADII[2] + 45) * Math.sin(angleRad);
+
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", SVG_CX);
+                line.setAttribute("y1", SVG_CY);
+                line.setAttribute("x2", outerX);
+                line.setAttribute("y2", outerY);
+                line.setAttribute("stroke", currentTheme === 'dark' ? "rgba(255, 255, 255, 0.2)" : "rgba(0, 0, 0, 0.2)");
+                line.setAttribute("stroke-width", "1.5");
+                webGridGroup.appendChild(line);
+
+                // Pillar Header Text Labels on Spider Web Outskirts
+                const labelX = SVG_CX + (RING_RADII[2] + 80) * Math.cos(angleRad);
+                const labelY = SVG_CY + (RING_RADII[2] + 80) * Math.sin(angleRad);
+
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", labelX);
+                text.setAttribute("y", labelY);
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("dominant-baseline", "middle");
+                text.setAttribute("class", "font-mono font-semibold text-[11px] uppercase tracking-wider fill-mono-300 dark:fill-mono-300 light:fill-mono-800");
+                text.textContent = pillar.name;
+                webGridGroup.appendChild(text);
+            });
+
+            svg.appendChild(webGridGroup);
+
+            // Group 2: Inter-Team Spider Silk Threads (Cross-Functional Synergies)
+            const silkGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            silkGroup.setAttribute("id", "silk-threads");
+
+            // Pre-calculate positions for all team nodes
+            SEO_DATA.nodes.forEach(node => {
+                const pos = calculateNodePosition(node.pillar, node.ring);
+                nodeCoordsMap.set(node.id, pos);
+            });
+
+            // Draw curved silk strands connecting complementary cross-functional teams
+            const drawnSynergies = new Set();
+            SEO_DATA.nodes.forEach(node => {
+                const sourcePos = nodeCoordsMap.get(node.id);
+
+                node.synergies.forEach(targetId => {
+                    const targetNode = SEO_DATA.nodes.find(n => n.id === targetId);
+                    if (!targetNode) return;
+
+                    const pairKey = [node.id, targetId].sort().join("---");
+                    if (drawnSynergies.has(pairKey)) return; // Avoid double drawing
+                    drawnSynergies.add(pairKey);
+
+                    const targetPos = nodeCoordsMap.get(targetId);
+
+                    // Compute curved SVG quadratic bezier path
+                    const midX = (sourcePos.x + targetPos.x) / 2;
+                    const midY = (sourcePos.y + targetPos.y) / 2;
+                    // Pull control point slightly toward center to mimic spider web thread tension
+                    const ctrlX = midX * 0.8 + SVG_CX * 0.2;
+                    const ctrlY = midY * 0.8 + SVG_CY * 0.2;
+
+                    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    path.setAttribute("d", `M ${sourcePos.x} ${sourcePos.y} Q ${ctrlX} ${ctrlY} ${targetPos.x} ${targetPos.y}`);
+                    path.setAttribute("fill", "none");
+                    path.setAttribute("stroke", currentTheme === 'dark' ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.15)");
+                    path.setAttribute("stroke-width", "1");
+                    path.setAttribute("class", "silk-thread web-line");
+                    path.setAttribute("data-source", node.id);
+                    path.setAttribute("data-target", targetId);
+                    path.setAttribute("data-pair", pairKey);
+
+                    silkGroup.appendChild(path);
+                });
+            });
+
+            svg.appendChild(silkGroup);
+
+            // Group 3: Central SEO Hub Node (The Spider / Core Hub)
+            const hubGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            hubGroup.setAttribute("class", "cursor-pointer");
+            hubGroup.onclick = () => selectHub();
+
+            // Hub Outer Pulse Ring
+            const hubOuter = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            hubOuter.setAttribute("cx", SVG_CX);
+            hubOuter.setAttribute("cy", SVG_CY);
+            hubOuter.setAttribute("r", "48");
+            hubOuter.setAttribute("fill", "none");
+            hubOuter.setAttribute("stroke", currentTheme === 'dark' ? "#ffffff" : "#000000");
+            hubOuter.setAttribute("stroke-width", "1.5");
+            hubOuter.setAttribute("stroke-dasharray", "4 2");
+            hubGroup.appendChild(hubOuter);
+
+            // Hub Inner Circle
+            const hubInner = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            hubInner.setAttribute("cx", SVG_CX);
+            hubInner.setAttribute("cy", SVG_CY);
+            hubInner.setAttribute("r", "38");
+            hubInner.setAttribute("fill", currentTheme === 'dark' ? "#171717" : "#f5f5f5");
+            hubInner.setAttribute("stroke", currentTheme === 'dark' ? "#ffffff" : "#000000");
+            hubInner.setAttribute("stroke-width", "2");
+            hubGroup.appendChild(hubInner);
+
+            // Hub Label Text
+            const hubText1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            hubText1.setAttribute("x", SVG_CX);
+            hubText1.setAttribute("y", SVG_CY - 5);
+            hubText1.setAttribute("text-anchor", "middle");
+            hubText1.setAttribute("class", "font-mono font-bold text-[12px] tracking-wider fill-mono-100 dark:fill-mono-100 light:fill-mono-900");
+            hubText1.textContent = "SEO CORE";
+
+            const hubText2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            hubText2.setAttribute("x", SVG_CX);
+            hubText2.setAttribute("y", SVG_CY + 12);
+            hubText2.setAttribute("text-anchor", "middle");
+            hubText2.setAttribute("class", "font-mono text-[9px] uppercase fill-mono-400 dark:fill-mono-400 light:fill-mono-600");
+            hubText2.textContent = "HUB";
+
+            hubGroup.appendChild(hubText1);
+            hubGroup.appendChild(hubText2);
+            svg.appendChild(hubGroup);
+
+            // Group 4: Team Nodes & Labels
+            const nodesGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            nodesGroup.setAttribute("id", "team-nodes");
+
+            SEO_DATA.nodes.forEach(node => {
+                const pos = nodeCoordsMap.get(node.id);
+
+                const nodeG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                nodeG.setAttribute("class", "node-group cursor-pointer");
+                nodeG.setAttribute("id", `node-group-${node.id}`);
+                nodeG.setAttribute("data-pillar", node.pillar);
+                nodeG.setAttribute("data-id", node.id);
+
+                // Direct Spoke connection line to Hub
+                const spokeLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                spokeLine.setAttribute("x1", SVG_CX);
+                spokeLine.setAttribute("y1", SVG_CY);
+                spokeLine.setAttribute("x2", pos.x);
+                spokeLine.setAttribute("y2", pos.y);
+                spokeLine.setAttribute("stroke", currentTheme === 'dark' ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.25)");
+                spokeLine.setAttribute("stroke-width", "1");
+                spokeLine.setAttribute("class", "spoke-line web-line");
+                spokeLine.setAttribute("data-node-spoke", node.id);
+                nodesGroup.appendChild(spokeLine);
+
+                // Node Outer Halo
+                const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                halo.setAttribute("cx", pos.x);
+                halo.setAttribute("cy", pos.y);
+                halo.setAttribute("r", "14");
+                halo.setAttribute("fill", currentTheme === 'dark' ? "#0a0a0a" : "#ffffff");
+                halo.setAttribute("stroke", currentTheme === 'dark' ? "#737373" : "#a3a3a3");
+                halo.setAttribute("stroke-width", "1");
+                halo.setAttribute("class", "node-circle");
+                halo.setAttribute("id", `node-halo-${node.id}`);
+
+                // Node Inner Core Dot
+                const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                dot.setAttribute("cx", pos.x);
+                dot.setAttribute("cy", pos.y);
+                dot.setAttribute("r", "5");
+                dot.setAttribute("fill", currentTheme === 'dark' ? "#ffffff" : "#000000");
+
+                nodeG.appendChild(halo);
+                nodeG.appendChild(dot);
+
+                // Text Label Position Offset logic based on quadrant
+                let textAnchor = "start";
+                let dx = 18;
+                let dy = 4;
+
+                if (pos.x < SVG_CX - 20) {
+                    textAnchor = "end";
+                    dx = -18;
+                } else if (Math.abs(pos.x - SVG_CX) <= 20) {
+                    textAnchor = "middle";
+                    dx = 0;
+                    dy = pos.y < SVG_CY ? -20 : 25;
+                }
+
+                const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                label.setAttribute("x", pos.x + dx);
+                label.setAttribute("y", pos.y + dy);
+                label.setAttribute("text-anchor", textAnchor);
+                label.setAttribute("class", "node-label font-sans font-medium text-[11px] fill-mono-200 dark:fill-mono-200 light:fill-mono-800 transition-colors");
+                label.setAttribute("id", `node-label-${node.id}`);
+                label.textContent = node.name;
+
+                nodeG.appendChild(label);
+
+                // Interaction Events
+                nodeG.onmouseenter = () => highlightWebNode(node.id);
+                nodeG.onmouseleave = () => resetWebHighlights();
+                nodeG.onclick = (e) => {
+                    e.stopPropagation();
+                    selectNode(node.id);
+                };
+
+                nodesGroup.appendChild(nodeG);
+            });
+
+            svg.appendChild(nodesGroup);
+        }
+
+
+        function highlightWebNode(nodeId) {
+            if (selectedNodeId && selectedNodeId !== nodeId) return; // Keep selected state locked
+
+            const node = SEO_DATA.nodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            // 1. Dim non-connected silk threads
+            document.querySelectorAll('.silk-thread').forEach(path => {
+                const source = path.getAttribute('data-source');
+                const target = path.getAttribute('data-target');
+
+                if (source === nodeId || target === nodeId) {
+                    path.setAttribute('stroke', currentTheme === 'dark' ? '#ffffff' : '#000000');
+                    path.setAttribute('stroke-width', '2.5');
+                    path.setAttribute('opacity', '1');
+                } else {
+                    path.setAttribute('opacity', '0.1');
+                }
+            });
+
+            // 2. Highlight direct spoke line
+            document.querySelectorAll('.spoke-line').forEach(line => {
+                if (line.getAttribute('data-node-spoke') === nodeId) {
+                    line.setAttribute('stroke', currentTheme === 'dark' ? '#ffffff' : '#000000');
+                    line.setAttribute('stroke-width', '2');
+                } else {
+                    line.setAttribute('opacity', '0.2');
+                }
+            });
+
+            // 3. Highlight connected node halos
+            SEO_DATA.nodes.forEach(n => {
+                const halo = document.getElementById(`node-halo-${n.id}`);
+                const isTarget = n.id === nodeId;
+                const isSynergy = node.synergies.includes(n.id);
+
+                if (halo) {
+                    if (isTarget) {
+                        halo.setAttribute('fill', currentTheme === 'dark' ? '#ffffff' : '#000000');
+                        halo.setAttribute('stroke', currentTheme === 'dark' ? '#ffffff' : '#000000');
+                    } else if (isSynergy) {
+                        halo.setAttribute('stroke', currentTheme === 'dark' ? '#ffffff' : '#000000');
+                        halo.setAttribute('stroke-width', '2');
+                    }
+                }
+            });
+        }
+
+        function resetWebHighlights() {
+            if (selectedNodeId) return; // Retain highlighted state if node is clicked open
+
+            // Reset all silk threads
+            document.querySelectorAll('.silk-thread').forEach(path => {
+                path.setAttribute('stroke', currentTheme === 'dark' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.15)');
+                path.setAttribute('stroke-width', '1');
+                path.setAttribute('opacity', '1');
+            });
+
+            // Reset spokes
+            document.querySelectorAll('.spoke-line').forEach(line => {
+                line.setAttribute('stroke', currentTheme === 'dark' ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)');
+                line.setAttribute('stroke-width', '1');
+                line.setAttribute('opacity', '1');
+            });
+
+            // Reset node halos
+            SEO_DATA.nodes.forEach(n => {
+                const halo = document.getElementById(`node-halo-${n.id}`);
+                if (halo) {
+                    halo.setAttribute('fill', currentTheme === 'dark' ? '#0a0a0a' : '#ffffff');
+                    halo.setAttribute('stroke', currentTheme === 'dark' ? '#737373' : '#a3a3a3');
+                    halo.setAttribute('stroke-width', '1');
+                }
+            });
+        }
+
+
+        function selectNode(nodeId) {
+            selectedNodeId = nodeId;
+            const node = SEO_DATA.nodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            // Highlight node in SVG
+            resetWebHighlights();
+            highlightWebNode(nodeId);
+
+            // Populate Drawer Data
+            const pillarObj = SEO_DATA.pillars.find(p => p.id === node.pillar);
+            document.getElementById('drawer-pillar-tag').textContent = pillarObj ? pillarObj.name : node.pillar;
+            document.getElementById('drawer-title').textContent = node.name;
+            document.getElementById('drawer-subtitle').textContent = node.subtitle;
+            document.getElementById('drawer-roi').textContent = node.roi;
+            document.getElementById('drawer-objective').textContent = node.objective;
+            document.getElementById('drawer-inputs').textContent = node.inputs;
+            document.getElementById('drawer-outputs').textContent = node.outputs;
+            document.getElementById('drawer-cadence').textContent = node.cadence;
+            document.getElementById('drawer-friction').textContent = node.friction;
+
+            // Render Synergy Link Pills in Drawer
+            const synergiesContainer = document.getElementById('drawer-synergies');
+            synergiesContainer.innerHTML = '';
+
+            node.synergies.forEach(synId => {
+                const synNode = SEO_DATA.nodes.find(n => n.id === synId);
+                if (synNode) {
+                    const pill = document.createElement('div');
+                    pill.className = 'p-2 border border-mono-800 rounded flex items-center justify-between hover:bg-mono-800 cursor-pointer transition-all';
+                    pill.onclick = () => selectNode(synNode.id);
+                    pill.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-mono-100"></span>
+                            <span class="font-medium text-mono-200 dark:text-mono-200 light:text-mono-800">${synNode.name}</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-mono-400">View Synergy →</span>
+                    `;
+                    synergiesContainer.appendChild(pill);
+                }
+            });
+
+            // Open Drawer
+            const drawer = document.getElementById('executive-drawer');
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function selectHub() {
+            selectedNodeId = null;
+            resetWebHighlights();
+
+            document.getElementById('drawer-pillar-tag').textContent = 'CORE ENTERPRISE HUB';
+            document.getElementById('drawer-title').textContent = SEO_DATA.hub.name;
+            document.getElementById('drawer-subtitle').textContent = SEO_DATA.hub.title;
+            document.getElementById('drawer-roi').textContent = 'Serves as the high-ROI organic acquisition growth engine, converting technical excellence and search demand into sustained Enterprise market share.';
+            document.getElementById('drawer-objective').textContent = SEO_DATA.hub.description;
+            document.getElementById('drawer-inputs').textContent = 'Enterprise organic strategy, technical site standards, taxonomy governance, competitive search intelligence.';
+            document.getElementById('drawer-outputs').textContent = 'Organic traffic growth, high-intent user acquisition, multi-touch organic revenue attribution, search brand equity.';
+            document.getElementById('drawer-cadence').textContent = 'Continuous Operational Hub';
+            document.getElementById('drawer-friction').textContent = 'N/A (Central Hub)';
+
+            const synergiesContainer = document.getElementById('drawer-synergies');
+            synergiesContainer.innerHTML = '<p class="text-mono-400 text-[11px] italic">Connected to all 18 cross-functional enterprise teams via radial web spokes.</p>';
+
+            const drawer = document.getElementById('executive-drawer');
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            selectedNodeId = null;
+            resetWebHighlights();
+            const drawer = document.getElementById('executive-drawer');
+            drawer.classList.add('translate-x-full');
+        }
+
+        function highlightConnectedNodesFromDrawer() {
+            if (selectedNodeId) {
+                highlightWebNode(selectedNodeId);
+            }
+        }
+
+
+        function filterPillar(pillarId) {
+            currentPillarFilter = pillarId;
+
+            // Update button styles
+            document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
+                btn.className = 'pillar-filter-btn px-2.5 py-1 rounded border border-mono-800 text-mono-400 hover:border-mono-600 transition-all';
+            });
+
+            const activeBtn = document.getElementById(`filter-btn-${pillarId}`);
+            if (activeBtn) {
+                activeBtn.className = 'pillar-filter-btn px-2.5 py-1 rounded border border-mono-100 bg-mono-100 text-mono-950 font-medium transition-all';
+            }
+
+            // Filter SVG web nodes opacity
+            SEO_DATA.nodes.forEach(node => {
+                const nodeG = document.getElementById(`node-group-${node.id}`);
+                if (nodeG) {
+                    if (pillarId === 'ALL' || node.pillar === pillarId) {
+                        nodeG.style.opacity = '1';
+                        nodeG.style.pointerEvents = 'auto';
+                    } else {
+                        nodeG.style.opacity = '0.15';
+                        nodeG.style.pointerEvents = 'none';
+                    }
+                }
+            });
+
+            // Filter Matrix Table
+            renderMatrixTable();
+        }
+
+        function resetFilters() {
+            closeDrawer();
+            filterPillar('ALL');
+        }
+
+        function switchView(view) {
+            currentView = view;
+            const webContainer = document.getElementById('web-container');
+            const matrixContainer = document.getElementById('matrix-container');
+            const webBtn = document.getElementById('view-web-btn');
+            const matrixBtn = document.getElementById('view-matrix-btn');
+
+            if (view === 'web') {
+                webContainer.classList.remove('hidden');
+                matrixContainer.classList.add('hidden');
+
+                webBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-mono-100 text-mono-950 dark:bg-mono-100 dark:text-mono-950 light:bg-mono-900 light:text-mono-50 shadow-sm';
+                matrixBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-mono-400 hover:text-mono-100 transition-all';
+            } else {
+                webContainer.classList.add('hidden');
+                matrixContainer.classList.remove('hidden');
+
+                matrixBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium transition-all bg-mono-100 text-mono-950 dark:bg-mono-100 dark:text-mono-950 light:bg-mono-900 light:text-mono-50 shadow-sm';
+                webBtn.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-mono-400 hover:text-mono-100 transition-all';
+            }
+        }
+
+        function renderMatrixTable() {
+            const tbody = document.getElementById('matrix-table-body');
+            tbody.innerHTML = '';
+
+            const filteredNodes = currentPillarFilter === 'ALL' 
+                ? SEO_DATA.nodes 
+                : SEO_DATA.nodes.filter(n => n.pillar === currentPillarFilter);
+
+            filteredNodes.forEach(node => {
+                const pillarObj = SEO_DATA.pillars.find(p => p.id === node.pillar);
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-mono-800/40 dark:hover:bg-mono-800/40 light:hover:bg-mono-100 transition-colors cursor-pointer';
+                tr.onclick = () => {
+                    switchView('web');
+                    selectNode(node.id);
+                };
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-bold text-mono-100 dark:text-mono-100 light:text-mono-900">${node.name}</div>
+                        <div class="text-[10px] font-mono text-mono-400 uppercase tracking-wider">${pillarObj ? pillarObj.name : node.pillar}</div>
+                    </td>
+                    <td class="p-4 text-mono-300 dark:text-mono-300 light:text-mono-700 max-w-xs">${node.objective}</td>
+                    <td class="p-4 text-mono-400 dark:text-mono-400 light:text-mono-600 max-w-xs">${node.inputs}</td>
+                    <td class="p-4 text-mono-300 dark:text-mono-300 light:text-mono-700 max-w-xs">${node.outputs}</td>
+                    <td class="p-4 font-mono text-[11px] text-mono-400">${node.cadence}</td>
+                    <td class="p-4 font-medium text-mono-200 dark:text-mono-200 light:text-mono-800 max-w-xs">${node.roi}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+
+        function toggleTheme() {
+            const body = document.getElementById('app-body');
+            if (currentTheme === 'dark') {
+                currentTheme = 'light';
+                body.classList.remove('dark');
+                body.classList.add('light');
+                document.documentElement.classList.remove('dark');
+            } else {
+                currentTheme = 'dark';
+                body.classList.remove('light');
+                body.classList.add('dark');
+                document.documentElement.classList.add('dark');
+            }
+            renderSpiderWeb();
+            if (selectedNodeId) {
+                highlightWebNode(selectedNodeId);
+            }
+        }
+
+        function setupEventListeners() {
+            // Close drawer when clicking outside canvas or drawer
+            document.getElementById('web-container').addEventListener('click', (e) => {
+                if (e.target.id === 'web-container' || e.target.tagName === 'svg') {
+                    closeDrawer();
+                }
+            });
+
+            // Escape key closes drawer
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDrawer();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
